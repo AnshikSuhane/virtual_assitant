@@ -10,29 +10,39 @@ import { geminiRouter } from "./routes/gemini.routes.js";
 
 const app = express();
 
-// Middleware
+// MIDDLEWARES
 app.use(express.json());
 app.use(cookieParser());
+
+// IMPORTANT CORS FIX
 app.use(
   cors({
-    origin: "http://localhost:5173", 
-    credentials: true,
+    origin: [
+      "http://localhost:5173",
+      "http://localhost:3000",
+      process.env.FRONTEND_URL,                     // your deployed frontend
+      "https://virtual-assitant-1e.onrender.com",   // just to ensure Render works
+    ],
+    credentials: true, // allow cookies
   })
 );
 
-// Routes
+// ROUTES
 app.use("/api/auth", authRouter);
 app.use("/api/user", userRouter);
-app.use("/api/gemini", geminiRouter );
+app.use("/api/gemini", geminiRouter);
 
-app.get("/",async(req,res)=>{
-  let prompt=req.query.prompt
-  let data=await geminiResponse(prompt)
-  res.json(data)
-})
+// TEST ROUTE
+app.get("/", async (req, res) => {
+  let prompt = req.query.prompt;
+  let data = await geminiResponse(prompt);
+  res.json(data);
+});
+
+// SERVER
 const PORT = process.env.PORT || 8000;
 
-connectDb(); 
+connectDb();
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT} 🚀`);
 });
