@@ -5,7 +5,7 @@ import axios from "axios"
 export const UsersContext = createContext();
 
 const UserContext = ({ children }) => {
-  const serverUrl = process.env.BACKEND_URL || "http://localhost:5000";
+  const serverUrl = "https://virtual-assitant-2.onrender.com";
   const [userData,setuserData]=useState(null)
   const [frontendImage,setFrontendImage]=useState(null)
   const [backendImage,setbackendImage]=useState(null)
