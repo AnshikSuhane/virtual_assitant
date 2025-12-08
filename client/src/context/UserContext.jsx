@@ -1,4 +1,3 @@
-/* eslint-disable no-undef */
 /* eslint-disable react-refresh/only-export-components */
 import React, { createContext, useEffect, useState } from 'react';
 import axios from "axios"

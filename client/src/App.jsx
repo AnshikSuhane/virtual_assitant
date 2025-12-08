@@ -2,11 +2,10 @@
 import React, { useContext } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import SignIn from './pages/SignIn'
-import Customize from './pages/Customize'
-import {  UsersContext } from './context/UserContext'
-import Home from './pages/Home'
-import Customize2 from './pages/customize2'
 import Signup from './pages/Signup'
+import { UsersContext } from './context/UserContext'
+import Customize from './pages/Customize'
+import Customize2 from './pages/Customize2'
 
 function App() {
   const {userData,setUserData}=useContext(UsersContext)
