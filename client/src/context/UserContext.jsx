@@ -1,10 +1,11 @@
+/* eslint-disable no-undef */
 /* eslint-disable react-refresh/only-export-components */
 import React, { createContext, useEffect, useState } from 'react';
 import axios from "axios"
 export const UsersContext = createContext();
 
 const UserContext = ({ children }) => {
-  const serverUrl = "http://localhost:8000";
+  const serverUrl = process.env.BACKEND_URL || "http://localhost:5000";
   const [userData,setuserData]=useState(null)
   const [frontendImage,setFrontendImage]=useState(null)
   const [backendImage,setbackendImage]=useState(null)

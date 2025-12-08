@@ -164,7 +164,9 @@ const Signup = () => {
         </div>
 
         {error.length > 0 && (
-          <p className="text-red-500 text-sm sm:text-base text-center">{error}</p>
+          <p className="text-red-500 text-sm sm:text-base text-center">
+            {error}
+          </p>
         )}
 
         {/* Button */}
